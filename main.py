@@ -23,8 +23,17 @@ def main() -> None:
     try:
         print("🔌 Ready to accept MCP connections")
 
-        # Run the server
-        mcp.run(transport="stdio")
+        # Run the server with HTTP transport for cloud deployment (Alpic)
+        # Use stdio for local development, http for production cloud
+        import os
+        transport = os.getenv("MCP_TRANSPORT", "http")
+
+        if transport == "http":
+            print("🌐 Starting HTTP transport for cloud deployment...")
+            mcp.run(transport="http", host="0.0.0.0", port=8000)
+        else:
+            print("💻 Starting STDIO transport for local development...")
+            mcp.run(transport="stdio")
 
     except Exception as e:
         print(f"❌ Failed to run server: {e}")

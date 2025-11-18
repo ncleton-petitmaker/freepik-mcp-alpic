@@ -1,0 +1,24 @@
+# Alpic Cloud Deployment Configuration
+# Freepik MCP Server - Streamable HTTP Transport
+
+runtime: python
+
+# Build commands (executed during deployment)
+build:
+  - uv sync --frozen
+
+# Start command (run the server)
+start: uv run main.py
+
+# Environment variables (secrets will be configured in Alpic dashboard)
+env:
+  - FREEPIK_API_KEY
+  - MCP_TRANSPORT
+
+# Server port (Alpic expects port 8000 for MCP servers)
+port: 8000
+
+# Health check endpoint (optional but recommended)
+# healthcheck:
+#   path: /health
+#   interval: 30s
